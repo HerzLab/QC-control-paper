@@ -53,6 +53,13 @@ function pip_setup() {
     success "Required Python packages installed successfully."
 }
 
+# Function to install jupyter kernel for the venv
+function kernel_setup() {
+    info "Installing jupyter kernel for venv..."
+    ipython kernel install --user --name=venv || error "Failed to install jupyter kernel."
+    success "Installed jupyter kernel in local venv."
+}
+
 # Function to set up .gitignore file
 function gitignore_setup() {
     info "Setting up .gitignore..."
@@ -75,6 +82,7 @@ function quick_test() {
 setup() {
     venv_setup
     pip_setup
+    kernel_setup
     gitignore_setup
     quick_test
 }
