@@ -64,11 +64,19 @@ function gitignore_setup() {
     fi
 }
 
+# Function to quickly run tests using pytest
+function quick_test() {
+    info "Running quick tests..."
+    pytest tests/ || error "Tests failed."
+    success "All tests passed successfully."
+}
+
 # Main setup function to orchestrate the setup process
 setup() {
     venv_setup
     pip_setup
     gitignore_setup
+    quick_test
 }
 
 # Call the main setup function
